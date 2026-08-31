@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Sarai ✨🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Pacifico&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffeef2 0%, #ffc2d1 100%);
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 20px 10px;
+      position: relative;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      padding: 25px 20px;
+      border-radius: 35px;
+      box-shadow: 0 15px 35px rgba(255, 143, 163, 0.4);
+      border: 3px solid #ffffff;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+      z-index: 10;
+      position: relative;
+    }
+
+    h1.question {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      color: #ff4d6d;
+      margin-bottom: 20px;
+      line-height: 1.3;
+      text-shadow: 1px 1px 0px #fff;
+    }
+
+    /* Video visible con marco bonito */
+    .video-wrap {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(255, 143, 163, 0.3);
+      border: 2px solid #ffb3c1;
+      background: #000;
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Contenedor de botones */
+    .buttons-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      min-height: 60px;
+      position: relative;
+    }
+
+    button {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 12px 32px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #ff758f;
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 117, 143, 0.4);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+      background: #ff4d6d;
+    }
+
+    .no {
+      background: #ffffff;
+      color: #ff758f;
+      border: 2px solid #ffb3c1;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      z-index: 99;
+    }
+
+    /* Pantalla final tras dar Sí */
+    .final-screen {
+      display: none;
+      animation: pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .final-screen h1 {
+      font-family: 'Gaegu', cursive;
+      font-size: 2rem;
+      color: #c9184a;
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .photo-heart {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      border-radius: 20px;
+      margin: 10px auto;
+      box-shadow: 0 8px 20px rgba(255, 143, 163, 0.3);
+      display: block;
+    }
+
+    .hearts {
+      font-size: 1.6rem;
+      margin: 10px 0;
+    }
+
+    .cute-phrase {
+      font-family: 'Pacifico', cursive;
+      color: #ff4d6d;
+      font-size: 1.2rem;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Brillitos flotantes */
+    .sparkle {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body onclick="asegurarReproduccion()">
+
+  <div class="card">
+    <!-- Vista inicial de propuesta -->
+    <div id="main-content">
+      <h1 class="question">¿𝓢𝓐𝓡𝓐𝓘 𝓠𝓾𝓲𝓮𝓻𝓮𝓼 𝓼𝓮𝓻 𝓶𝓲 𝓷𝓸𝓿𝓲𝓮𝓬𝓲𝓽𝓪? ✨</h1>
+      
+      <div class="video-wrap">
+        <video id="miVideo" playsinline controls loop>
+          <source src="YTDown.com_YouTube_Media_GgvXdmXmSmk_001_720p.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="buttons-container">
+        <button class="yes" onclick="aceptar()">¡SÍ! ❤️</button>
+        <button id="btnNo" class="no" onmouseover="moverBotonNo()" onclick="moverBotonNo()">No 💔</button>
+      </div>
+    </div>
+
+    <!-- Vista final -->
+    <div id="final-message" class="final-screen">
+      <h1>Me haces muy feliz mi vida, perdón por tan poco pero me esforcé para hacerlo 😭😭💖</h1>
+      
+      <img src="NOVIES.jpg" alt="Nosotros" class="photo-heart">
+
+      <div class="hearts">💖✨🌸💐🌻</div>
+
+      <p class="cute-phrase">
+        Todo lo que amo<br>
+        está en ti<br>
+        y tú en todo lo que amo. 💕
+      </p>
+    </div>
+  </div>
+<script>
+    const vid = document.getElementById('miVideo');
+    const btnNo = document.getElementById('btnNo');
+
+    // Reproduce el video al interactuar
+    function asegurarReproduccion() {
+      if (vid && vid.paused) {
+        vid.muted = false;
+        vid.play().catch(() => {});
+      }
+    }
+
+    // Función matemática para que el botón escape de la posición del cursor/dedo
+    function huir(cursorX, cursorY) {
+      asegurarReproduccion();
+
+      const rect = btnNo.getBoundingClientRect();
+      const centroBtnX = rect.left + rect.width / 2;
+      const centroBtnY = rect.top + rect.height / 2;
+
+      // Distancia entre el cursor y el botón
+      const deltaX = cursorX - centroBtnX;
+      const deltaY = cursorY - centroBtnY;
+      const distancia = Math.hypot(deltaX, deltaY);
+
+      // Si el cursor/dedo se acerca a menos de 120px, el botón huye
+      if (distancia < 120) {
+        btnNo.style.position = 'fixed';
+        btnNo.style.zIndex = '99999';
+
+        const padding = 20;
+        const maxX = window.innerWidth - rect.width - padding;
+        const maxY = window.innerHeight - rect.height - padding;
+
+        // Calcula un salto en dirección opuesta
+        let nuevoX = rect.left - (deltaX / (distancia || 1)) * 140;
+        let nuevoY = rect.top - (deltaY / (distancia || 1)) * 140;
+
+        // Si choca contra los bordes de la pantalla, salta a un punto aleatorio seguro
+        if (nuevoX < padding || nuevoX > maxX || nuevoY < padding || nuevoY > maxY) {
+          nuevoX = Math.random() * maxX + padding;
+          nuevoY = Math.random() * maxY + padding;
+        }
+
+        btnNo.style.left = `${Math.min(Math.max(padding, nuevoX), maxX)}px`;
+        btnNo.style.top = `${Math.min(Math.max(padding, nuevoY), maxY)}px`;
+      }
+    }
+
+    // Detección en computadoras (cursor)
+    window.addEventListener('mousemove', (e) => {
+      huir(e.clientX, e.clientY);
+    });
+
+    // Detección en celulares (táctil continuo y toque directo)
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        huir(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    btnNo.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (e.touches.length > 0) {
+        huir(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    });
+
+    btnNo.addEventListener('click', (e) => {
+      e.preventDefault();
+      huir(rect.left, rect.top);
+    });
+
+    // Acción al pulsar Sí
+    function aceptar() {
+      asegurarReproduccion();
+      btnNo.style.display = 'none'; // Oculta el botón No al ganar
+      document.getElementById('main-content').style.display = 'none';
+      document.getElementById('final-message').style.display = 'block';
+
+      for (let i = 0; i < 35; i++) {
+        crearBrillito();
+      }
+    }
+
+    // Lluvia continua de brillitos
+    const iconos = ['🌸', '✨', '💖', '🎀', '🤍', '🫧'];
+    function crearBrillito() {
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      el.innerText = iconos[Math.floor(Math.random() * iconos.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+      el.style.opacity = Math.random() * 0.7 + 0.3;
+      el.style.fontSize = (Math.random() * 15 + 15) + 'px';
+      
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5500);
+    }
+
+    setInterval(crearBrillito, 350);
+  </script>
+</body>
+</html>
